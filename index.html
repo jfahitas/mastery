@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Academy Mastery Integrator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff; /* Changed to white */
+        }
+        /* Custom theme color based on #500000 */
+        .theme-bg { background-color: #500000; }
+        .theme-text { color: #500000; }
+        .theme-border { border-color: #500000; }
+        .theme-accent-bg { background-color: #6b0000; }
+        .theme-accent-bg-hover:hover { background-color: #850000; }
+        .progress-bar-fill {
+            background-color: #500000;
+            transition: width 0.5s ease-in-out;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.75);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="app" class="min-h-screen flex flex-col items-center justify-center p-4 bg-gray-900 text-white">
+
+        <!-- Main container -->
+        <div id="main-container" class="w-full max-w-5xl mx-auto bg-gray-800 rounded-2xl shadow-2xl overflow-hidden transition-opacity duration-500">
+            
+            <header class="theme-bg p-6 text-white">
+                <h1 class="text-2xl md:text-3xl font-bold text-center">Advanced Academy Mastery Integrator</h1>
+            </header>
+
+            <!-- Start Screen -->
+            <div id="start-screen" class="p-8 text-center">
+                <h2 class="text-2xl font-semibold mb-4 text-white">Executive Challenge Simulator</h2>
+                <p class="text-white/80 mb-6 max-w-2xl mx-auto">This tool simulates complex emergency management scenarios. Your decisions will test your ability to integrate multiple leadership capabilities simultaneously. Choose a challenge to begin.</p>
+                <div id="scenario-selection" class="flex flex-col md:flex-row gap-4 justify-center">
+                    <!-- Scenario buttons will be injected here -->
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="hidden">
+                <div class="p-6 md:p-8">
+                    <h2 id="scenario-title" class="text-xl md:text-2xl font-bold text-white mb-2"></h2>
+                    <p id="scenario-description" class="text-sm text-white/80 mb-6"></p>
+
+                    <div id="decision-prompt" class="bg-gray-700 p-6 rounded-lg shadow-inner">
+                        <p id="prompt-text" class="text-lg text-white mb-6"></p>
+                        <div id="choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Choices will be injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="bg-gray-900/50 p-4 mt-4">
+                    <h3 class="text-center text-sm font-semibold uppercase text-white/80 mb-4">Integrated Capability Assessment</h3>
+                    <div id="mastery-meters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 px-4">
+                        <!-- Mastery meters will be injected here -->
+                    </div>
+                </footer>
+            </div>
+            
+            <!-- End Screen -->
+            <div id="end-screen" class="hidden p-8 text-center">
+                <h2 class="text-2xl font-semibold mb-2 text-white">Scenario Complete</h2>
+                <p class="text-white/80 mb-6">You have completed the executive challenge. Review your final integrated capability assessment below.</p>
+                <div id="final-mastery-meters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8 max-w-4xl mx-auto">
+                    <!-- Final meters will be injected here -->
+                </div>
+                <p id="final-feedback" class="text-lg text-white mb-8 max-w-3xl mx-auto bg-gray-700 p-4 rounded-lg"></p>
+                <button onclick="app.restart()" class="theme-accent-bg theme-accent-bg-hover text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300">Return to Main Menu</button>
+            </div>
+
+        </div>
+
+        <!-- Feedback Modal -->
+        <div id="feedback-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+            <div class="bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden transform transition-all duration-300 scale-95 opacity-0">
+                <div class="theme-bg p-4 flex justify-between items-center">
+                    <h3 class="text-lg font-bold text-white">Capability Advisor</h3>
+                    <button onclick="app.closeModal()" class="text-white text-2xl">&times;</button>
+                </div>
+                <div class="p-6">
+                    <p id="feedback-text" class="text-white mb-6"></p>
+                    <button onclick="app.closeModalAndProceed()" class="w-full theme-accent-bg theme-accent-bg-hover text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scenarios = [
+            {
+                title: "State-Wide EM Capability Transformation",
+                description: "Lead a comprehensive transformation of emergency management capability across all levels of government, the private sector, and community organizations within your state. You'll face competing political priorities, diverse legal authorities, and varied capability levels.",
+                decisions: [
+                    {
+                        prompt: "To begin this massive initiative, your first move is critical for setting the tone. How do you start?",
+                        choices: [
+                            { text: "Mandate a state-wide, top-down framework based on established best practices to ensure rapid compliance.", effects: { complexity_navigation: -10, authentic_leadership: -15, development_effectiveness: 5, coordination_mastery: 10 }, feedback: "While a top-down approach ensures consistency, it often breeds resistance and ignores local complexities. Your authenticity suffered by not engaging stakeholders first, hindering long-term development." },
+                            { text: "Launch a 6-month listening tour, meeting with every stakeholder group to build consensus before any action is taken.", effects: { complexity_navigation: 5, authentic_leadership: 20, development_effectiveness: 10, coordination_mastery: -10 }, feedback: "This builds immense trust and authenticity. However, the slow pace may be perceived as inaction, risking loss of momentum and political support for the coordination effort." },
+                            { text: "Form a cross-sector steering committee and facilitate a series of workshops to co-design an emergent strategy.", effects: { complexity_navigation: 15, authentic_leadership: 15, development_effectiveness: 15, coordination_mastery: 15 }, feedback: "Excellent integration. You are navigating complexity by embracing emergence, building authentic relationships through co-design, and setting the stage for effective development and coordination." },
+                            { text: "Focus on securing a massive budget increase first, believing that resources are the primary barrier to success.", effects: { complexity_navigation: -5, authentic_leadership: 0, development_effectiveness: -5, coordination_mastery: 5 }, feedback: "While resources are important, leading with a budget request without a clear, stakeholder-supported plan can seem presumptuous and politically naive, damaging relationships before they're built." },
+                        ]
+                    },
+                    {
+                        prompt: "Significant resistance emerges from several large county governments, who view your initiative as an unfunded mandate and an overreach of state authority. How do you respond?",
+                        choices: [
+                            { text: "Use your executive authority and legal counsel to enforce compliance, reminding them of state law.", effects: { complexity_navigation: -15, authentic_leadership: -10, development_effectiveness: -10, coordination_mastery: 5 }, feedback: "This escalates the conflict, turning potential partners into adversaries. It fails to navigate the complex political landscape and damages your authentic leadership." },
+                            { text: "Engage a neutral third-party mediator to facilitate conflict transformation sessions between state and county leaders.", effects: { complexity_navigation: 10, authentic_leadership: 15, development_effectiveness: 10, coordination_mastery: 10 }, feedback: "A masterful move. You are transforming conflict into collaboration, demonstrating authentic leadership and navigating the complex inter-governmental polarity effectively." },
+                            { text: "Offer targeted grants and resources to the resistant counties to incentivize their participation.", effects: { complexity_navigation: 0, authentic_leadership: 0, development_effectiveness: 5, coordination_mastery: 10 }, feedback: "This can be a pragmatic short-term solution for coordination, but it may not address the underlying issues of trust and authority, and it can create a culture of transactional rather than collaborative relationships." },
+                            { text: "Ignore the resistant counties for now and focus on creating a 'coalition of the willing' with cooperative jurisdictions.", effects: { complexity_navigation: -5, authentic_leadership: -5, development_effectiveness: -5, coordination_mastery: -10 }, feedback: "This creates a fractured system, undermining the goal of comprehensive state-wide capability. It avoids the complex problem rather than navigating it, weakening overall coordination." },
+                        ]
+                    },
+                    {
+                        prompt: "A sudden, unpredicted natural disaster strikes the state, testing your developing system in real-time. What is your leadership priority?",
+                        choices: [
+                            { text: "Take direct, centralized command of the response to ensure efficiency and clear direction.", effects: { complexity_navigation: -10, authentic_leadership: 0, development_effectiveness: -15, coordination_mastery: 5 }, feedback: "While decisive, this undermines the very capability development you've been fostering. It signals a lack of trust in your partners and misses a critical opportunity for real-world learning and system strengthening." },
+                            { text: "Act as a high-level coordinator, empowering regional leaders and focusing on removing barriers and securing resources for them.", effects: { complexity_navigation: 15, authentic_leadership: 15, development_effectiveness: 20, coordination_mastery: 20 }, feedback: "This is true executive mastery. You are coordinating the macro-system while developing your leaders by allowing them to lead. This builds long-term capability and demonstrates authentic, trust-based leadership." },
+                            { text: "Focus entirely on crisis communication, managing the political and public narrative to maintain confidence.", effects: { complexity_navigation: 0, authentic_leadership: 5, development_effectiveness: -10, coordination_mastery: -5 }, feedback: "Communication is vital, but focusing on it exclusively at the expense of operational coordination and development can lead to a well-spun but ineffective response. A leader must integrate both." },
+                            { text: "Immediately begin a formal after-action review process to capture lessons learned, even as the crisis unfolds.", effects: { complexity_navigation: 5, authentic_leadership: -5, development_effectiveness: 5, coordination_mastery: -10 }, feedback: "Learning is crucial, but initiating a formal review during the crisis can distract from the immediate needs of the response. This shows a disconnect from the operational reality, impacting perceptions of your leadership." },
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Multi-State Regional Coordination System",
+                description: "Build a comprehensive emergency management coordination system across multiple states, involving federal agencies, the private sector, and tribal governments. You must navigate different legal frameworks, interstate political dynamics, and issues of sovereignty.",
+                decisions: [
+                    {
+                        prompt: "You are initiating the first-ever summit to build this regional system. How do you frame the primary goal of the meeting to this diverse and powerful group?",
+                        choices: [
+                            { text: "Present a pre-developed charter for the coordination system and ask for signatures to establish formal commitment quickly.", effects: { complexity_navigation: -15, authentic_leadership: -10, development_effectiveness: -5, coordination_mastery: 5 }, feedback: "This approach ignores the complex political landscape and the importance of co-creation among sovereign entities. It's likely to be seen as arrogant and will create immediate resistance." },
+                            { text: "Focus on securing federal grant money, positioning it as the main reason for collaboration.", effects: { complexity_navigation: -5, authentic_leadership: -5, development_effectiveness: 0, coordination_mastery: 5 }, feedback: "While funding is a powerful incentive, making it the sole focus can lead to a weak, transactional partnership that dissolves once the money is gone. It misses the opportunity to build a truly integrated capability." },
+                            { text: "Facilitate a discussion centered on shared threats and mutual benefits, aiming for a consensus on a common vision and guiding principles.", effects: { complexity_navigation: 20, authentic_leadership: 20, development_effectiveness: 15, coordination_mastery: 15 }, feedback: "This is a superb example of integrated leadership. You are navigating complexity by finding common ground, building authentic relationships, and laying a foundation for both capability development and effective coordination." },
+                            { text: "Lobby the governors of each state individually beforehand to get their buy-in, using political intelligence to tailor your pitch.", effects: { complexity_navigation: 5, authentic_leadership: -5, development_effectiveness: 0, coordination_mastery: 10 }, feedback: "Using political intelligence is key, but this back-channel approach can undermine transparency and trust. When other stakeholders discover these separate conversations, it can damage the authenticity required for a strong partnership." },
+                        ]
+                    },
+                    {
+                        prompt: "A major corporation with a significant presence in two of the states offers substantial resources, but demands a primary role in decision-making, which conflicts with tribal sovereignty principles. What do you do?",
+                        choices: [
+                            { text: "Accept the resources and the condition, justifying it as a necessary compromise for the greater good.", effects: { complexity_navigation: -10, authentic_leadership: -20, development_effectiveness: -5, coordination_mastery: 5 }, feedback: "This decision severely damages your authentic leadership and disrespects tribal sovereignty. It prioritizes resources over principles, creating a fatal flaw in the partnership's foundation." },
+                            { text: "Politely decline the offer to avoid the political and ethical complications.", effects: { complexity_navigation: 0, authentic_leadership: 5, development_effectiveness: -10, coordination_mastery: -10 }, feedback: "While this maintains your principles, a more sophisticated leader would see this as an opportunity for integration. Simply walking away means losing critical resources and a chance to build a more creative solution." },
+                            { text: "Use this as a test case for your system's values. Facilitate a dialogue between the corporation, tribal leaders, and government partners to find an innovative solution that respects all parties.", effects: { complexity_navigation: 20, authentic_leadership: 20, development_effectiveness: 15, coordination_mastery: 15 }, feedback: "This is executive mastery in action. You are managing a complex polarity, facilitating innovation, and transforming a potential conflict into a partnership-strengthening opportunity." },
+                            { text: "Try to negotiate a back-room deal where the corporation gets influence without a formal seat at the table.", effects: { complexity_navigation: -5, authentic_leadership: -15, development_effectiveness: -5, coordination_mastery: 0 }, feedback: "This lack of transparency will inevitably come to light, destroying trust with the tribal nations and other partners. It shows poor judgment in navigating the complex political and ethical landscape." },
+                        ]
+                    },
+                    {
+                        prompt: "After a year of progress, a newly elected governor from a key state publicly questions the value of the regional system, threatening to withdraw. How do you secure the system's future?",
+                        choices: [
+                            { text: "Launch a public relations campaign highlighting the system's successes to pressure the governor politically.", effects: { complexity_navigation: -5, authentic_leadership: -10, development_effectiveness: 0, coordination_mastery: -5 }, feedback: "This approach creates a public political battle, which can backfire and harden the governor's opposition. It's a confrontational tactic that lacks the nuance needed for complex political navigation." },
+                            { text: "Request a private meeting with the new governor and their team to listen to their concerns, re-establish value from their perspective, and demonstrate how the system serves their state's interests.", effects: { complexity_navigation: 15, authentic_leadership: 20, development_effectiveness: 10, coordination_mastery: 10 }, feedback: "Perfect. You are applying political intelligence, demonstrating authentic leadership by listening, and working to transform a conflict. This is the path to long-term sustainability." },
+                            { text: "Invoke the formal charter and legal agreements, reminding the governor of their state's binding commitment.", effects: { complexity_navigation: -10, authentic_leadership: -10, development_effectiveness: -10, coordination_mastery: 0 }, feedback: "A legalistic approach may be technically correct but is politically clumsy. It forces compliance rather than building commitment, creating a disgruntled and uncooperative partner." },
+                            { text: "Work with the other member states to create a plan to operate without the withdrawing state, effectively isolating them.", effects: { complexity_navigation: -15, authentic_leadership: -5, development_effectiveness: -15, coordination_mastery: -15 }, feedback: "This fractures the regional concept and weakens the entire system. True multi-system coordination requires finding ways to keep partners at the table, not pushing them away." },
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const masteryAreas = {
+            complexity_navigation: { label: "Complexity Navigation", description: "Applying systems thinking, polarity management, and emergent strategy." },
+            authentic_leadership: { label: "Authentic Leadership", description: "Maintaining integrity, transforming conflict, and communicating effectively under pressure." },
+            development_effectiveness: { label: "Development Effectiveness", description: "Assessing needs, coaching stakeholders, and building sustainable capability." },
+            coordination_mastery: { label: "Coordination Mastery", description: "Orchestrating across boundaries, navigating legal/political frameworks, and building partnerships." },
+            integration_quality: { label: "Integration Quality", description: "Overall ability to synthesize all capabilities fluidly and effectively." }
+        };
+
+        const app = {
+            // State variables
+            currentScenario: null,
+            currentDecisionIndex: 0,
+            scores: {},
+
+            // DOM Elements
+            elements: {
+                startScreen: document.getElementById('start-screen'),
+                gameScreen: document.getElementById('game-screen'),
+                endScreen: document.getElementById('end-screen'),
+                scenarioSelection: document.getElementById('scenario-selection'),
+                scenarioTitle: document.getElementById('scenario-title'),
+                scenarioDescription: document.getElementById('scenario-description'),
+                promptText: document.getElementById('prompt-text'),
+                choicesContainer: document.getElementById('choices-container'),
+                masteryMeters: document.getElementById('mastery-meters'),
+                finalMasteryMeters: document.getElementById('final-mastery-meters'),
+                finalFeedback: document.getElementById('final-feedback'),
+                feedbackModal: document.getElementById('feedback-modal'),
+                feedbackText: document.getElementById('feedback-text'),
+                mainContainer: document.getElementById('main-container'),
+            },
+
+            init() {
+                this.renderScenarioSelection();
+                this.showScreen('start');
+            },
+            
+            // Renders the buttons to select a scenario on the start screen
+            renderScenarioSelection() {
+                this.elements.scenarioSelection.innerHTML = '';
+                scenarios.forEach((scenario, index) => {
+                    const button = document.createElement('button');
+                    button.className = 'w-full md:w-64 theme-accent-bg theme-accent-bg-hover text-white font-bold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105';
+                    button.textContent = scenario.title;
+                    button.onclick = () => this.startScenario(index);
+                    this.elements.scenarioSelection.appendChild(button);
+                });
+            },
+
+            // Starts a selected scenario
+            startScenario(index) {
+                this.currentScenario = scenarios[index];
+                this.currentDecisionIndex = 0;
+                this.scores = {
+                    complexity_navigation: 50,
+                    authentic_leadership: 50,
+                    development_effectiveness: 50,
+                    coordination_mastery: 50,
+                };
+                this.elements.scenarioTitle.textContent = this.currentScenario.title;
+                this.elements.scenarioDescription.textContent = this.currentScenario.description;
+                this.renderDecision();
+                this.renderMeters(this.elements.masteryMeters);
+                this.showScreen('game');
+            },
+
+            // Renders the current decision prompt and choices
+            renderDecision() {
+                const decision = this.currentScenario.decisions[this.currentDecisionIndex];
+                this.elements.promptText.textContent = decision.prompt;
+                this.elements.choicesContainer.innerHTML = '';
+                decision.choices.forEach((choice, index) => {
+                    const button = document.createElement('button');
+                    button.className = 'text-left p-4 bg-gray-600 hover:bg-gray-500 rounded-lg transition-colors duration-200';
+                    button.innerHTML = `<span class="font-semibold text-white">${choice.text}</span>`;
+                    button.onclick = () => this.handleChoice(choice);
+                    this.elements.choicesContainer.appendChild(button);
+                });
+            },
+
+            // Handles the user selecting a choice
+            handleChoice(choice) {
+                // Apply score effects
+                for (const key in choice.effects) {
+                    this.scores[key] = Math.max(0, Math.min(100, this.scores[key] + choice.effects[key]));
+                }
+                this.renderMeters(this.elements.masteryMeters);
+                this.showModal(choice.feedback);
+            },
+            
+            // Moves to the next decision or ends the scenario
+            proceedToNextStep() {
+                this.currentDecisionIndex++;
+                if (this.currentDecisionIndex < this.currentScenario.decisions.length) {
+                    this.renderDecision();
+                } else {
+                    this.endScenario();
+                }
+            },
+
+            // Ends the current scenario and shows the final assessment
+            endScenario() {
+                const totalScore = Object.values(this.scores).reduce((sum, score) => sum + score, 0);
+                const integrationQuality = Math.round((totalScore / (Object.keys(this.scores).length * 100)) * 100);
+                
+                const finalScores = { ...this.scores, integration_quality: integrationQuality };
+
+                this.renderMeters(this.elements.finalMasteryMeters, finalScores);
+                this.elements.finalFeedback.textContent = this.getFinalFeedback(integrationQuality);
+                this.showScreen('end');
+            },
+            
+            // Generates final feedback based on the integration quality score
+            getFinalFeedback(score) {
+                if (score >= 85) return "Exceptional performance. Your decisions demonstrate a sophisticated and fluid integration of all capabilities. You are operating at a high level of executive mastery, able to navigate immense complexity with principle and effectiveness.";
+                if (score >= 65) return "Strong performance. You consistently made well-integrated decisions, balancing competing demands effectively. Continue to refine your pattern recognition to further enhance your ability to apply these capabilities simultaneously.";
+                if (score >= 40) return "Solid effort. You show a good understanding of the individual capabilities, but at times struggled to integrate them simultaneously. Focus on recognizing the patterns that require a blend of approaches rather than a single framework.";
+                return "There are significant development opportunities. Your decisions often favored one capability at the expense of others, leading to negative consequences. Review the feedback to understand how to better synthesize these critical leadership skills.";
+            },
+
+            // Renders the mastery meters (progress bars)
+            renderMeters(container, scores = this.scores) {
+                container.innerHTML = '';
+                const areasToRender = container.id === 'final-mastery-meters' ? masteryAreas : (({ integration_quality, ...rest }) => rest)(masteryAreas);
+
+                for (const key in areasToRender) {
+                    if (Object.hasOwnProperty.call(areasToRender, key)) {
+                        const area = areasToRender[key];
+                        const value = scores[key] || 0;
+                        const meterHTML = `
+                            <div class="w-full" title="${area.description}">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-medium text-white/80">${area.label}</span>
+                                    <span class="text-xs font-bold text-white">${value}%</span>
+                                </div>
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="progress-bar-fill h-2.5 rounded-full" style="width: ${value}%"></div>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += meterHTML;
+                    }
+                }
+            },
+            
+            // Resets the app to the start screen
+            restart() {
+                this.showScreen('start');
+            },
+            
+            // Manages screen transitions
+            showScreen(screenId) {
+                this.elements.mainContainer.classList.add('opacity-0');
+                setTimeout(() => {
+                    ['start', 'game', 'end'].forEach(id => {
+                        this.elements[`${id}Screen`].classList.add('hidden');
+                    });
+                    this.elements[`${screenId}Screen`].classList.remove('hidden');
+                    this.elements.mainContainer.classList.remove('opacity-0');
+                }, 300);
+            },
+
+            // Modal controls
+            showModal(text) {
+                this.elements.feedbackText.textContent = text;
+                this.elements.feedbackModal.classList.remove('hidden');
+                setTimeout(() => {
+                    this.elements.feedbackModal.querySelector('div > div').classList.remove('scale-95', 'opacity-0');
+                }, 10);
+            },
+            closeModal() {
+                this.elements.feedbackModal.querySelector('div > div').classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    this.elements.feedbackModal.classList.add('hidden');
+                }, 300);
+            },
+            closeModalAndProceed() {
+                this.closeModal();
+                // Use a timeout to ensure the modal closing animation completes
+                setTimeout(() => {
+                    this.proceedToNextStep();
+                }, 300);
+            }
+        };
+
+        // Initialize the application
+        app.init();
+    </script>
+</body>
+</html>
